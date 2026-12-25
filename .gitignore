@@ -1,0 +1,60 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+
+# Local SQLite databases & journals
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+backend/*.db
+backend/*.db-wal
+backend/*.db-shm
+backend/demo_data/
+
+# Private user uploads, logs & runtime artifacts
+backend/storage/
+launcher/runtime/
+*.log
+*.zip
+*.tar.gz
+
+# Python virtual environments & caches
+venv/
+.venv/
+env/
+backend/venv/
+backend/.venv/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node dependencies & build outputs
+node_modules/
+frontend/node_modules/
+dist/
+build/
+frontend/dist/
+frontend/.vite/
+*.tsbuildinfo
+
+# IDE & OS metadata
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+desktop.ini

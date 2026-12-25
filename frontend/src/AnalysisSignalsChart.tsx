@@ -1,0 +1,5 @@
+import {Area,AreaChart,CartesianGrid,ResponsiveContainer,Tooltip,XAxis,YAxis} from 'recharts';
+
+export default function AnalysisSignalsChart({chart}:{chart:{name:string;market:number|null;risk:number|null}[]}) {
+ return <div className="chart"><ResponsiveContainer width="100%" height="100%"><AreaChart data={chart}><defs><linearGradient id="marketFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#6a85ed" stopOpacity={.22}/><stop offset="100%" stopColor="#6a85ed" stopOpacity={0}/></linearGradient></defs><CartesianGrid strokeDasharray="3 5" vertical={false} stroke="#e9edf4"/><XAxis dataKey="name" axisLine={false} tickLine={false} tick={{fill:'#9aa4b5',fontSize:11}}/><YAxis axisLine={false} tickLine={false} tick={{fill:'#9aa4b5',fontSize:11}}/><Tooltip/><Area type="monotone" dataKey="market" name="Market score" stroke="#6279dc" strokeWidth={2.5} fill="url(#marketFill)" connectNulls/><Area type="monotone" dataKey="risk" name="Risk points" stroke="#e5a66f" strokeWidth={2} fill="transparent" connectNulls/></AreaChart></ResponsiveContainer></div>;
+}
