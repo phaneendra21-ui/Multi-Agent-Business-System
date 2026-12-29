@@ -217,7 +217,7 @@ Multi-Agent-Business-System/
 │   │   ├── build_sample_snapshots.py
 │   │   ├── claim_legacy_records.py
 │   │   └── seed_mca_demo_db.py  # Repeatable isolated CampusCart demo DB builder
-│   ├── tests/                   # 18 pytest modules + conftest.py (isolated temp DBs)
+│   ├── tests/                   # 19 pytest modules + conftest.py (isolated temp DBs)
 │   ├── .env.example             # Safe backend environment template
 │   ├── Dockerfile
 │   ├── railway.json
@@ -387,12 +387,13 @@ npm run build
 
 **Latest verification performed on this release copy (offline Demo Mode `.env`):**
 - Backend `compileall`: passed (`app`, `tests`, `scripts`).
-- Backend `pytest -q` (full suite after updating the stale `tests/test_core.py:319` assertion): **88 passed in 32.86s** (`0` failures).
+- Backend `pytest -q` (full suite including `tests/test_verdict_loss.py` loss-aware verdict & rationale hardening): **114 passed in 33.75s** (`0` failures).
+- Live local HTTP verification (isolated temp SQLite DB, blank API keys): passed health, register/session/logout/login, overview, demo library, 7-agent profitable (`+90,000/mo` -> `PROCEED WITH CAUTION`), loss-making (`-35,000/mo` -> `RECONSIDER`), and break-even (`0/mo` -> `PROCEED WITH CAUTION`) runs, portfolio, insights/revenue/performance/forecasts, network summary, and valid PDF/DOCX exports.
 - Demo seed script (`scripts/seed_mca_demo_db.py`): passed (all 7 agents `completed`, deterministic financials, `TAM/SAM/SOM`, 2 scenario reassessments).
-- Frontend `tsc --noEmit` & `vite build`: passed in `2.10s` (largest JS bundle `index-Dk1jYu7j.js`: `1,021.09 kB` raw / `280.39 kB` gzip).
-- Frontend dependency audit (`npm audit --omit=dev --audit-level=high`): **0 vulnerabilities**.
+- Frontend `tsc --noEmit` & `vite build`: passed in `1.72s` (largest JS bundle `index-Dk1jYu7j.js`: `1,021.09 kB` raw / `280.39 kB` gzip).
+- Frontend dependency audit (`npm audit --omit=dev`): **0 vulnerabilities**.
 
-*Not executed in this release check: live Gemini/Tavily API calls, fresh `pip install` / `npm ci`, Docker image builds, and `pip-audit` (`pip-audit` is not installed in the local Python virtual environment).*
+*Not executed in this release check: live Gemini/Tavily API calls (no API keys in release `.env.example`), interactive browser UI re-check, fresh `pip install` / `npm ci`, Docker image builds, and `pip-audit` (`pip-audit` is not installed in the local Python virtual environment).*
 
 ---
 

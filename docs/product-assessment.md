@@ -57,3 +57,5 @@ Gemini usage depends on model, input and output tokens, tier and retries. Google
 ## Implementation status
 
 Market sizing with evidence is now implemented in the market agent and analysis workspace. It uses explicit user inputs and deterministic annual INR calculations. Retrieved source candidates remain separate from claims. Capital runway and execution tracking remain future roadmap items.
+
+> *Update:* Subsequent phases implemented deterministic capital requirements, 12-month cash runway, sensitivity analysis, structured competitor tracking, Data Studio imports, forecasting, and execution milestone tracking.
