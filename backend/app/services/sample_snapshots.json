@@ -1347,7 +1347,7 @@
           "decision_drivers": {
             "financial_basis": "Deterministic expected net profit INR 50,000.00/mo; break-even 723 units/mo; runway status: cash_positive.",
             "most_sensitive_lever": "Selling price per unit (a ±10% shift changes monthly profit by INR 130,000.00)",
-            "risk_basis": "3 identified risks; highest severity 12/25.",
+            "risk_basis": "3 identified risks; highest severity 9/25.",
             "evidence_basis": "Demo mode illustrative data (0 live sources)."
           },
           "roadmap": {
@@ -1480,7 +1480,7 @@
         "decision_drivers": {
           "financial_basis": "Deterministic expected net profit INR 50,000.00/mo; break-even 723 units/mo; runway status: cash_positive.",
           "most_sensitive_lever": "Selling price per unit (a ±10% shift changes monthly profit by INR 130,000.00)",
-          "risk_basis": "3 identified risks; highest severity 12/25.",
+          "risk_basis": "3 identified risks; highest severity 9/25.",
           "evidence_basis": "Demo mode illustrative data (0 live sources)."
         },
         "roadmap": {
@@ -6189,7 +6189,7 @@
           "decision_drivers": {
             "financial_basis": "Deterministic expected net profit INR 15,000.00/mo; break-even 461 units/mo; runway status: cash_positive.",
             "most_sensitive_lever": "Selling price per unit (a ±10% shift changes monthly profit by INR 50,000.00)",
-            "risk_basis": "3 identified risks; highest severity 12/25.",
+            "risk_basis": "3 identified risks; highest severity 16/25.",
             "evidence_basis": "Demo mode illustrative data (0 live sources)."
           },
           "roadmap": {
@@ -6323,7 +6323,7 @@
         "decision_drivers": {
           "financial_basis": "Deterministic expected net profit INR 15,000.00/mo; break-even 461 units/mo; runway status: cash_positive.",
           "most_sensitive_lever": "Selling price per unit (a ±10% shift changes monthly profit by INR 50,000.00)",
-          "risk_basis": "3 identified risks; highest severity 12/25.",
+          "risk_basis": "3 identified risks; highest severity 16/25.",
           "evidence_basis": "Demo mode illustrative data (0 live sources)."
         },
         "roadmap": {
@@ -6540,7 +6540,7 @@
                   "name": "Tutoring services and coaching centers",
                   "category": "substitute",
                   "type": "Illustrative competitor category",
-                  "main_offering": "Established {'competitor_types': ['Tutoring services and coaching centers', 'Learning platforms and school-provided tools'], 'requirements': ['Curriculum-aligned learning content', 'Teacher review and learner progress measures', 'Student data privacy, consent and access controls'], 'risks': [('Operational', 'Learning content may not fit curriculum or learner needs', 'Review content with educators and measure learning outcomes in a bounded cohort.'), ('Technology', 'Student information may be mishandled', 'Minimize collected data and review consent, retention and access controls before the pilot.'), ('Market', 'Teacher adoption and willingness to pay are unverified', 'Interview schools and teachers, then test onboarding and paid renewal intent.')], 'priorities': ['Validate learning outcomes with educators and a small student cohort', 'Confirm privacy, consent and school procurement needs', 'Test teacher adoption and willingness to pay']} alternatives serving local buyers",
+                  "main_offering": "Established education alternatives serving local buyers",
                   "target_customers": "Secondary schools, teachers and students",
                   "geographic_presence": "Bengaluru, India",
                   "positioning": "Incumbent convenience or price benchmark",
@@ -6558,7 +6558,7 @@
                   "name": "Learning platforms and school-provided tools",
                   "category": "direct",
                   "type": "Illustrative competitor category",
-                  "main_offering": "Established {'competitor_types': ['Tutoring services and coaching centers', 'Learning platforms and school-provided tools'], 'requirements': ['Curriculum-aligned learning content', 'Teacher review and learner progress measures', 'Student data privacy, consent and access controls'], 'risks': [('Operational', 'Learning content may not fit curriculum or learner needs', 'Review content with educators and measure learning outcomes in a bounded cohort.'), ('Technology', 'Student information may be mishandled', 'Minimize collected data and review consent, retention and access controls before the pilot.'), ('Market', 'Teacher adoption and willingness to pay are unverified', 'Interview schools and teachers, then test onboarding and paid renewal intent.')], 'priorities': ['Validate learning outcomes with educators and a small student cohort', 'Confirm privacy, consent and school procurement needs', 'Test teacher adoption and willingness to pay']} alternatives serving local buyers",
+                  "main_offering": "Established education alternatives serving local buyers",
                   "target_customers": "Secondary schools, teachers and students",
                   "geographic_presence": "Bengaluru, India",
                   "positioning": "Incumbent convenience or price benchmark",
@@ -7770,8 +7770,9 @@
               "evidence": "Demo hypothesis; feasibility and compliance were not independently assessed"
             },
             "strategy": {
-              "decision": "PROCEED WITH CAUTION",
+              "decision": "RECONSIDER",
               "rationale": [
+                "Expected monthly net profit is negative, so the recommendation is RECONSIDER.",
                 "The assessment identifies 3 risks; the highest severity is 12/25.",
                 "Expected monthly net profit is INR -14,400.00 with break-even at 454 units/month.",
                 "Expected monthly net burn implies 125.0 months of cash runway (additional funding needed by month 126).",
@@ -7905,8 +7906,9 @@
             "strategy": "completed"
           },
           "decision": {
-            "decision": "PROCEED WITH CAUTION",
+            "decision": "RECONSIDER",
             "rationale": [
+              "Expected monthly net profit is negative, so the recommendation is RECONSIDER.",
               "The assessment identifies 3 risks; the highest severity is 12/25.",
               "Expected monthly net profit is INR -14,400.00 with break-even at 454 units/month.",
               "Expected monthly net burn implies 125.0 months of cash runway (additional funding needed by month 126).",
@@ -8033,9 +8035,9 @@
           "errors": [],
           "comparison": {
             "original_decision": "PROCEED WITH CAUTION",
-            "revised_decision": "PROCEED WITH CAUTION",
-            "recommendation_changed": false,
-            "explanation": "The recommendation remained the same after re-running the affected agents for assumptions.downside_units_per_month, assumptions.expected_units_per_month, assumptions.marketing_budget_monthly, assumptions.operating_model, assumptions.price_per_unit, assumptions.sales_channel, assumptions.upside_units_per_month. The updated synthesis rationale is model interpretation of the saved revised findings, not proof of causation.",
+            "revised_decision": "RECONSIDER",
+            "recommendation_changed": true,
+            "explanation": "The recommendation changed after re-running the affected agents for assumptions.downside_units_per_month, assumptions.expected_units_per_month, assumptions.marketing_budget_monthly, assumptions.operating_model, assumptions.price_per_unit, assumptions.sales_channel, assumptions.upside_units_per_month. The updated synthesis rationale is model interpretation of the saved revised findings, not proof of causation.",
             "metrics": {
               "tam_inr": {
                 "original": 144000000.0,
@@ -11049,7 +11051,7 @@
           "decision_drivers": {
             "financial_basis": "Deterministic expected net profit INR -15,000.00/mo; break-even 48000 units/mo; runway status: burning_cash.",
             "most_sensitive_lever": "Selling price per unit (a ±10% shift changes monthly profit by INR 108,000.00)",
-            "risk_basis": "3 identified risks; highest severity 12/25.",
+            "risk_basis": "3 identified risks; highest severity 20/25.",
             "evidence_basis": "Demo mode illustrative data (0 live sources)."
           },
           "roadmap": {
@@ -11182,7 +11184,7 @@
         "decision_drivers": {
           "financial_basis": "Deterministic expected net profit INR -15,000.00/mo; break-even 48000 units/mo; runway status: burning_cash.",
           "most_sensitive_lever": "Selling price per unit (a ±10% shift changes monthly profit by INR 108,000.00)",
-          "risk_basis": "3 identified risks; highest severity 12/25.",
+          "risk_basis": "3 identified risks; highest severity 20/25.",
           "evidence_basis": "Demo mode illustrative data (0 live sources)."
         },
         "roadmap": {
@@ -11398,7 +11400,7 @@
                   "name": "Conventional plastic and paper packaging suppliers",
                   "category": "substitute",
                   "type": "Illustrative competitor category",
-                  "main_offering": "Established {'competitor_types': ['Conventional plastic and paper packaging suppliers', 'Alternative fiber and reusable packaging products'], 'requirements': ['Material performance and food-contact testing where applicable', 'Evidence for compostability and environmental claims', 'Supplier consistency and pilot-scale production controls'], 'risks': [('Operational', 'Material quality or production yield may vary', 'Run buyer-approved production batches and track defects, yield and lead time.'), ('Regulatory', 'Environmental or food-contact claims may lack required evidence', 'Obtain relevant test results and certification guidance before making product claims.'), ('Financial', 'Production cost may not meet buyer price expectations', 'Quote pilot tooling, material and conversion costs and validate target buyer pricing.')], 'priorities': ['Validate buyer specifications and willingness to pay with samples', 'Confirm material claims, testing and sourcing evidence', 'Measure pilot yield, quality and unit cost before equipment expansion']} alternatives serving local buyers",
+                  "main_offering": "Established packaging alternatives serving local buyers",
                   "target_customers": "Regional restaurants and food distributors",
                   "geographic_presence": "Pune, India",
                   "positioning": "Incumbent convenience or price benchmark",
@@ -11416,7 +11418,7 @@
                   "name": "Alternative fiber and reusable packaging products",
                   "category": "direct",
                   "type": "Illustrative competitor category",
-                  "main_offering": "Established {'competitor_types': ['Conventional plastic and paper packaging suppliers', 'Alternative fiber and reusable packaging products'], 'requirements': ['Material performance and food-contact testing where applicable', 'Evidence for compostability and environmental claims', 'Supplier consistency and pilot-scale production controls'], 'risks': [('Operational', 'Material quality or production yield may vary', 'Run buyer-approved production batches and track defects, yield and lead time.'), ('Regulatory', 'Environmental or food-contact claims may lack required evidence', 'Obtain relevant test results and certification guidance before making product claims.'), ('Financial', 'Production cost may not meet buyer price expectations', 'Quote pilot tooling, material and conversion costs and validate target buyer pricing.')], 'priorities': ['Validate buyer specifications and willingness to pay with samples', 'Confirm material claims, testing and sourcing evidence', 'Measure pilot yield, quality and unit cost before equipment expansion']} alternatives serving local buyers",
+                  "main_offering": "Established packaging alternatives serving local buyers",
                   "target_customers": "Regional restaurants and food distributors",
                   "geographic_presence": "Pune, India",
                   "positioning": "Incumbent convenience or price benchmark",
@@ -12628,8 +12630,9 @@
               "evidence": "Demo hypothesis; feasibility and compliance were not independently assessed"
             },
             "strategy": {
-              "decision": "PROCEED WITH CAUTION",
+              "decision": "RECONSIDER",
               "rationale": [
+                "Expected monthly net profit is negative, so the recommendation is RECONSIDER.",
                 "The assessment identifies 3 risks; the highest severity is 12/25.",
                 "Expected monthly net profit is INR -48,000.00 with break-even at 76000 units/month.",
                 "Expected monthly net burn implies 125.0 months of cash runway (additional funding needed by month 126).",
@@ -12763,8 +12766,9 @@
             "strategy": "completed"
           },
           "decision": {
-            "decision": "PROCEED WITH CAUTION",
+            "decision": "RECONSIDER",
             "rationale": [
+              "Expected monthly net profit is negative, so the recommendation is RECONSIDER.",
               "The assessment identifies 3 risks; the highest severity is 12/25.",
               "Expected monthly net profit is INR -48,000.00 with break-even at 76000 units/month.",
               "Expected monthly net burn implies 125.0 months of cash runway (additional funding needed by month 126).",
@@ -12891,9 +12895,9 @@
           "errors": [],
           "comparison": {
             "original_decision": "RECONSIDER",
-            "revised_decision": "PROCEED WITH CAUTION",
-            "recommendation_changed": true,
-            "explanation": "The recommendation changed after re-running the affected agents for assumptions.downside_units_per_month, assumptions.expected_units_per_month, assumptions.marketing_budget_monthly, assumptions.price_per_unit, assumptions.sales_channel, assumptions.upside_units_per_month. The updated synthesis rationale is model interpretation of the saved revised findings, not proof of causation.",
+            "revised_decision": "RECONSIDER",
+            "recommendation_changed": false,
+            "explanation": "The recommendation remained the same after re-running the affected agents for assumptions.downside_units_per_month, assumptions.expected_units_per_month, assumptions.marketing_budget_monthly, assumptions.price_per_unit, assumptions.sales_channel, assumptions.upside_units_per_month. The updated synthesis rationale is model interpretation of the saved revised findings, not proof of causation.",
             "metrics": {
               "tam_inr": {
                 "original": 162000000.0,
@@ -14236,8 +14240,9 @@
               "evidence": "Demo hypothesis; feasibility and compliance were not independently assessed"
             },
             "strategy": {
-              "decision": "PROCEED WITH CAUTION",
+              "decision": "RECONSIDER",
               "rationale": [
+                "Expected monthly net profit is negative, so the recommendation is RECONSIDER.",
                 "The assessment identifies 3 risks; the highest severity is 12/25.",
                 "Expected monthly net profit is INR -15,000.00 with break-even at 48000 units/month.",
                 "Expected monthly net burn implies 440.0 months of cash runway (additional funding needed by month 441).",
@@ -14370,8 +14375,9 @@
             "strategy": "completed"
           },
           "decision": {
-            "decision": "PROCEED WITH CAUTION",
+            "decision": "RECONSIDER",
             "rationale": [
+              "Expected monthly net profit is negative, so the recommendation is RECONSIDER.",
               "The assessment identifies 3 risks; the highest severity is 12/25.",
               "Expected monthly net profit is INR -15,000.00 with break-even at 48000 units/month.",
               "Expected monthly net burn implies 440.0 months of cash runway (additional funding needed by month 441).",
@@ -14497,9 +14503,9 @@
           "errors": [],
           "comparison": {
             "original_decision": "RECONSIDER",
-            "revised_decision": "PROCEED WITH CAUTION",
-            "recommendation_changed": true,
-            "explanation": "The recommendation changed after re-running the affected agents for startup_budget. The updated synthesis rationale is model interpretation of the saved revised findings, not proof of causation.",
+            "revised_decision": "RECONSIDER",
+            "recommendation_changed": false,
+            "explanation": "The recommendation remained the same after re-running the affected agents for startup_budget. The updated synthesis rationale is model interpretation of the saved revised findings, not proof of causation.",
             "metrics": {
               "tam_inr": {
                 "original": 162000000.0,

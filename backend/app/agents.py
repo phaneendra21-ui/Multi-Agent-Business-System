@@ -1,3 +1,4 @@
+import math
 from typing import TypedDict, Any, Annotated
 from langgraph.graph import StateGraph, START, END
 from app.services.gemini_client import generate_json
@@ -128,6 +129,24 @@ def _demo(name: str, b: dict, prior: dict) -> dict:
         return {"risks": [{"category": category, "risk": risk, "likelihood": likelihood, "impact": impact, "severity": likelihood * impact, "mitigation": mitigation, "evidence": "Demo hypothesis; assess likelihood and impact with the business owner"} for (category, risk, mitigation), likelihood, impact in zip(sector["risks"], (3, 3, 3), (4, 4, 3))], "overall_exposure": "Directional demo assessment; validate likelihood, impact and mitigations with the business owner"}
     return _synthesize(prior)
 
+LOSS_RATIONALE = "Expected monthly net profit is negative, so the recommendation is RECONSIDER."
+
+def _rationale_list(value) -> list[str]:
+    """Normalize strategy rationale to a list without splitting strings or failing on None."""
+    if isinstance(value, (list, tuple)):
+        return list(value)
+    if isinstance(value, str):
+        return [value] if value.strip() else []
+    return []
+
+def _expected_loss(finance) -> bool:
+    """True only when the finance output holds a real, negative expected monthly net profit."""
+    try:
+        profit = finance["calculation"]["expected_case"]["monthly_net_profit"]
+    except (KeyError, TypeError):
+        return False
+    return isinstance(profit, (int, float)) and not isinstance(profit, bool) and math.isfinite(profit) and profit < 0
+
 def _synthesize(outputs: dict) -> dict:
     fin = outputs.get("finance", {})
     risks = outputs.get("risk", {}).get("risks", [])
@@ -138,9 +157,11 @@ def _synthesize(outputs: dict) -> dict:
     if missing or not outputs.get("finance") or not outputs.get("risk"):
         decision = "RECONSIDER"
     elif severe or (market_score is not None and market_score < 40): decision = "RECONSIDER"
+    elif _expected_loss(fin): decision = "RECONSIDER"
     elif not risks or (market_score is not None and market_score >= 70 and not gaps): decision = "PROCEED"
     else: decision = "PROCEED WITH CAUTION"
     rationale = []
+    if _expected_loss(fin): rationale.append(LOSS_RATIONALE)
     if missing: rationale.append("Recommendation is restricted because these agents failed: " + ", ".join(missing) + ".")
     if risks: rationale.append(f"The assessment identifies {len(risks)} risks; the highest severity is {max(r.get('severity') or 0 for r in risks)}/25.")
     if fin.get("calculation", {}).get("status") == "incomplete":
@@ -238,7 +259,11 @@ def _node(name):
             if name == "strategy" and prior["_failed_agents"]:
                 result["decision"] = "RECONSIDER"
                 result["unavailable_agents"] = prior["_failed_agents"]
-                result["rationale"] = list(result.get("rationale", [])) + ["Recommendation restricted because agents failed: " + ", ".join(prior["_failed_agents"]) + "."]
+                result["rationale"] = _rationale_list(result.get("rationale")) + ["Recommendation restricted because agents failed: " + ", ".join(prior["_failed_agents"]) + "."]
+            # Applies to model-written verdicts too: a projected loss cannot be a go-ahead.
+            if name == "strategy" and _expected_loss(prior.get("finance")) and result.get("decision") != "RECONSIDER":
+                result["decision"] = "RECONSIDER"
+                result["rationale"] = _rationale_list(result.get("rationale")) + [LOSS_RATIONALE]
             update = {"outputs": {name: result}, "statuses": {name: "completed"}}
             if name == "strategy": update["decision"] = result
             return update
@@ -271,9 +296,11 @@ def run_analysis(business: dict, mode: str, baseline_result: dict | None = None,
         }
         if sizing.get("status") == "complete":
             som = sizing["values"]["som_inr"]
-            result["decision"].setdefault("rationale", []).append(
-                f"The assumed obtainable annual opportunity is INR {som:,.2f}. Validate the segment and capture share before committing resources."
-            )
+            note = f"The assumed obtainable annual opportunity is INR {som:,.2f}. Validate the segment and capture share before committing resources."
+            rationale = _rationale_list(result["decision"].get("rationale"))
+            if note not in rationale:
+                rationale.append(note)
+            result["decision"]["rationale"] = rationale
         result["decision"]["decision_drivers"] = _decision_drivers(result["agents"], mode)
         result["decision"]["roadmap"] = _roadmap(business, result["agents"], result["decision"])
     return result
